@@ -1,0 +1,70 @@
+services:
+  # ui:
+  #   container_name: relativity-ui
+  #   build:
+  #     context: ./ui
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "5173:5173"
+
+  ##########################################################
+
+  # api:
+  #   container_name: relativity-api
+  #   build:
+  #     context: ./src/api
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - "8000:8000"
+
+  #   environment:
+  #     PORT: 8000
+
+  # voyager:
+  #   container_name: relativity-voyager
+  #   build:
+  #     context: ./src/voyager
+  #     dockerfile: Dockerfile
+
+  #   ports:
+  #     - "8001:8001"
+
+  #   environment:
+  #     PORT: 8001
+
+  # nebula:
+  #   container_name: relativity-nebula
+  #   build:
+  #     context: ./src/nebula
+  #     dockerfile: Dockerfile
+
+  #   ports:
+  #     - "8002:8002"
+
+  #   environment:
+  #     PORT: 8002
+
+  ##########################################################
+
+  mongo:
+    container_name: relativity-mongo
+    image: mongo
+    # restart: always
+    ports:
+      - 27017:27017
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+
+  mongo-express:
+    container_name: relativity-mongo-express
+    image: mongo-express
+    # restart: always
+    ports:
+      - 8081:8081
+    environment:
+      ME_CONFIG_MONGODB_URL: mongodb://root:example@mongo:27017/
+      ME_CONFIG_BASICAUTH_ENABLED: true
+      ME_CONFIG_BASICAUTH_USERNAME: mongoexpressuser
+      ME_CONFIG_BASICAUTH_PASSWORD: mongoexpresspass
