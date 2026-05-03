@@ -6,7 +6,7 @@ import uvicorn
 from pydantic import BaseModel, Field
 from pprint import pprint
 from typing import List, Optional, Any
-from api.database import (
+from database import (
     init_db,
     Profile,
     Analysis,

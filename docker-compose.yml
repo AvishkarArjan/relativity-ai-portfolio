@@ -57,6 +57,10 @@ services:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
 
+    volumes:
+      - /relativitydb
+
+
   mongo-express:
     container_name: relativity-mongo-express
     image: mongo-express
